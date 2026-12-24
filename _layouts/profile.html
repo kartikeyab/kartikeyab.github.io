@@ -53,13 +53,10 @@
         <a href="{{ '/feed.xml' | relative_url }}">RSS ↗</a>
       </div>
       {% for post in site.posts %}
-      <a class="entry" href="{{ post.url | relative_url }}">
-        {% include post-art.html %}
-        <div>
-          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-          <h3>{{ post.title | strip_html | escape }}</h3>
-        </div>
-      </a>
+      <div class="entry">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title | strip_html | escape }}</a></h3>
+      </div>
       {% endfor %}
     </section>
   </main>
