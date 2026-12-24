@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  {% feed_meta %}
+  <link rel="stylesheet" href="{{ '/assets/profile.css' | relative_url }}">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="intro">
+        <h1>{{ site.title | escape }}</h1>
+        <p>I'm a deep learning engineer based in Bangalore and the founder of <a href="https://spoofsense.ai/">SpoofSense</a>. We build computer vision systems that detect face spoofs, deepfakes and forged documents.</p>
+        <p>I'm interested in self-supervised learning and active perception. Lately I've been exploring how vision-language models can learn where to look next in a large image.</p>
+        <nav aria-label="Contact">
+          <a href="mailto:{{ site.email }}">Email</a>
+          <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+          <a href="https://x.com/{{ site.twitter_username }}">X / Twitter</a>
+        </nav>
+      </div>
+      <img class="portrait" width="164" height="164" alt="{{ site.title | escape }}"
+        src="https://pbs.twimg.com/profile_images/1984892418270117891/tY2RC7AJ_200x200.jpg"
+        onerror="this.onerror=null; this.src='https://github.com/{{ site.github_username }}.png?size=328'">
+    </header>
+
+    {% if site.data.publications.size > 0 %}
+    <section id="publications">
+      <h2>Publications</h2>
+      {% for item in site.data.publications %}
+      <article>
+        {% if item.image %}<img class="figure" src="{{ item.image | relative_url }}" alt="">{% endif %}
+        <div>
+          <h3>{{ item.title | escape }}</h3>
+          {% if item.authors %}<p>{{ item.authors | escape }}</p>{% endif %}
+          {% if item.venue %}<em>{{ item.venue | escape }}</em>{% endif %}
+          {% if item.summary %}<p>{{ item.summary | escape }}</p>{% endif %}
+          <div class="links">
+            {% if item.paper %}<a href="{{ item.paper | relative_url }}">Paper</a>{% endif %}
+            {% if item.code %}<a href="{{ item.code | relative_url }}">Code</a>{% endif %}
+            {% if item.project %}<a href="{{ item.project | relative_url }}">Project</a>{% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    <section id="writing">
+      <div class="heading">
+        <h2>Writing</h2>
+        <a href="{{ '/feed.xml' | relative_url }}">RSS ↗</a>
+      </div>
+      {% for post in site.posts %}
+      <a class="entry" href="{{ post.url | relative_url }}">
+        {% include post-art.html %}
+        <div>
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+          <h3>{{ post.title | strip_html | escape }}</h3>
+        </div>
+      </a>
+      {% endfor %}
+    </section>
+  </main>
+</body>
+</html>

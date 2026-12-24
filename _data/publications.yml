@@ -1,0 +1,10 @@
+# Replace [] with a list of papers, newest first. Only title is required.
+# - title: "Paper title"
+#   authors: "Author names in publication order"
+#   venue: "Conference or preprint, year"
+#   image: /assets/papers/figure.png
+#   summary: "One sentence about the main result."
+#   paper: https://example.org/paper
+#   code: https://example.org/code
+#   project: https://example.org/project
+[]
